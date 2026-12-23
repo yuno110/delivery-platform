@@ -22,17 +22,17 @@ public interface MenuGroupRepository extends JpaRepository<MenuGroup, Long> {
     )
     List<MenuGroup> findWithMenusByStoreId(@Param("storeId") Long storeId);
 
-    // C. 한 가게의 메뉴그룹별 가격 통계. m.price.amount: 임베디드(Money) 안의 필드 → 컬럼 price
+    // 한 가게의 메뉴그룹별 가격 통계. m.price.amount: 임베디드(Money) 안의 필드 → 컬럼 price
     @Query(
               """                                                                                                                                    
-              select new com.example.jpa.store.dto.MenuGroupPriceResponse(                                                                          
+              select new com.example.jpa.store.dto.MenuGroupPriceResponse(
                   mg.id, mg.name, count(m), avg(m.price.amount), min(m.price.amount), max(m.price.amount)
-              )                                          
-              from Menu m                                                                                                                           
-              join m.menuGroup mg                                                                                                                   
-              where mg.store.id = :storeId                                                                                                          
-              group by mg.id, mg.name                                                                                                               
-              order by mg.sortOrder                                                                                                                 
+              )
+              from Menu m
+              join m.menuGroup mg
+              where mg.store.id = :storeId
+              group by mg.id, mg.name
+              order by mg.sortOrder
               """
     )
     List<MenuGroupPriceResponse> findPriceStatsByStoreId(@Param("storeId") Long storeId);

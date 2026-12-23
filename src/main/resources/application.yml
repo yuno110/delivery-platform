@@ -15,8 +15,8 @@ spring:
   jpa:
     hibernate:
       # 스키마 확정(Step 4). 기동 시 엔티티와 테이블이 맞는지 검사만 하고 아무것도 바꾸지 않는다.
-      # 시드 데이터를 지키기 위해 create 를 쓰지 않는다. 테스트는 application-test.yml(jpa_test, create)
-      ddl-auto: validate
+      # 2단계 테이블 추가 중, Step6에서 validate로 복귀
+      ddl-auto: update
     properties:
       hibernate:
         format_sql: true

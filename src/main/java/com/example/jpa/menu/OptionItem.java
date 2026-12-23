@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Entity // 테이블명 option은 MYSQL 예약어라 option_item 으로 한다( 클래스명 그대로)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class OptionItem { // 순한맛 / 치즈 / 사이즈
+public class OptionItem { // 순한맛, 매운맛, 아주 매운맛 / 치즈, 고수, 삶은 계란 / 스몰, 라지
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,7 +20,7 @@ public class OptionItem { // 순한맛 / 치즈 / 사이즈
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "option_group_id", nullable = false, foreignKey = @ForeignKey(name = "fk_option_item_option_group"))
-    private OptionGroup optionGroup;
+    private OptionGroup optionGroup; // 맵기 선택 / 토핑 추가 / 사이즈
 
     @Column(length = 50, nullable = false)
     private String name;

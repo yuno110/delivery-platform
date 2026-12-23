@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 
 public interface MenuRepository extends JpaRepository<Menu, Long> {
@@ -20,4 +21,14 @@ public interface MenuRepository extends JpaRepository<Menu, Long> {
     )
     List<Menu> findWithOptionGroupsByStoreId(@Param("storeId") Long storeId);
 
+    // 주문할 메뉴들 + 메뉴그룹. menuGroup 을 페치 조인해야 OrderItem.create 의 getMenuGroup().getStore() 에서 SQL이 안 나간다
+    @Query(
+            """
+            select m
+            from Menu m
+            join fetch m.menuGroup mg
+            where m.id in :ids
+            """
+    )
+    List<Menu> findAllWithMenuGroupByIdIn(@Param("ids") Collection<Long> ids);
 }
